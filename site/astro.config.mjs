@@ -31,8 +31,14 @@ function solid2() {
             // `client:only` - the modules are still imported there.
             plugins: [solid({ ssr: true }), tailwindcss()],
             // The drawer is linked from the workspace root, which carries its
-            // own copy of Solid; one page, one Solid.
-            resolve: { dedupe: ["solid-js", "@solidjs/web"] },
+            // own copy of Solid; one page, one Solid. The site compiles the
+            // drawer from source, so edits show up without a package build.
+            resolve: {
+              dedupe: ["solid-js", "@solidjs/web"],
+              alias: [
+                { find: /^@sinhong2011\/solid-drawer$/, replacement: here("../src/index.ts") },
+              ],
+            },
             optimizeDeps: {
               exclude: ["@sinhong2011/solid-drawer"],
               include: ["clsx", "tailwind-merge"],

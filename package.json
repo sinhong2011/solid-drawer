@@ -40,8 +40,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "solid": "./src/index.ts",
-      "import": "./dist/index.js",
+      "browser": "./dist/index.js",
+      "node": "./dist/server.js",
       "default": "./dist/index.js"
     },
     "./style.css": "./src/style.css",
